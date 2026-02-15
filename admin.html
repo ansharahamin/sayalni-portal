@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Saylani Mass IT Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h5 class="text-white mb-4">Saylani Hub</h5>
+                <span class="badge bg-danger">Admin</span>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="lostfound.html">
+                        <i class="bi bi-search"></i> Lost & Found
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="complaints.html">
+                        <i class="bi bi-exclamation-circle"></i> Complaints
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="volunteer.html">
+                        <i class="bi bi-people"></i> Volunteers
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="notifications.html">
+                        <i class="bi bi-bell"></i> Notifications
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="admin.html">
+                        <i class="bi bi-shield"></i> Admin
+                    </a>
+                </li>
+            </ul>
+            <hr style="border-color: rgba(255,255,255,0.2);">
+            <button class="btn btn-outline-light w-100" id="logoutBtn">Logout</button>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h3>Admin Panel</h3>
+                        </div>
+                        <div class="col-auto">
+                            <span id="userEmail" class="text-muted"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Content -->
+            <div class="container-fluid p-4">
+                <!-- Dashboard Statistics -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body text-center">
+                                <i class="bi bi-people" style="font-size: 2rem; color: #0057a8;"></i>
+                                <h3 class="mt-3 mb-1" id="totalUsers">0</h3>
+                                <p class="text-muted mb-0">Total Users</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body text-center">
+                                <i class="bi bi-exclamation-circle" style="font-size: 2rem; color: #dc3545;"></i>
+                                <h3 class="mt-3 mb-1" id="totalComplaints">0</h3>
+                                <p class="text-muted mb-0">Total Complaints</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body text-center">
+                                <i class="bi bi-search" style="font-size: 2rem; color: #66b032;"></i>
+                                <h3 class="mt-3 mb-1" id="totalItems">0</h3>
+                                <p class="text-muted mb-0">Lost & Found Items</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body text-center">
+                                <i class="bi bi-hand-thumbs-up" style="font-size: 2rem; color: #fd7e14;"></i>
+                                <h3 class="mt-3 mb-1" id="totalVolunteers">0</h3>
+                                <p class="text-muted mb-0">Active Volunteers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-4" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="complaintsTab" data-bs-toggle="tab" data-bs-target="#complaintsPanel" role="tab">
+                            All Complaints
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="volunteersTab" data-bs-toggle="tab" data-bs-target="#volunteersPanel" role="tab">
+                            All Volunteers
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="itemsTab" data-bs-toggle="tab" data-bs-target="#itemsPanel" role="tab">
+                            All Lost & Found
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- All Complaints -->
+                    <div class="tab-pane fade show active" id="complaintsPanel" role="tabpanel">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-white border-bottom">
+                                <h5 class="mb-0">All Complaints</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>User Email</th>
+                                                <th>Title</th>
+                                                <th>Category</th>
+                                                <th>Urgency</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="adminComplaintsTable">
+                                            <tr>
+                                                <td colspan="7" class="text-center text-muted">Loading...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- All Volunteers -->
+                    <div class="tab-pane fade" id="volunteersPanel" role="tabpanel">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-white border-bottom">
+                                <h5 class="mb-0">All Volunteers</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>User Email</th>
+                                                <th>Full Name</th>
+                                                <th>Event Name</th>
+                                                <th>Availability</th>
+                                                <th>Date Registered</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="adminVolunteersTable">
+                                            <tr>
+                                                <td colspan="6" class="text-center text-muted">Loading...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- All Lost & Found Items -->
+                    <div class="tab-pane fade" id="itemsPanel" role="tabpanel">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-white border-bottom">
+                                <h5 class="mb-0">All Lost & Found Items</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>User Email</th>
+                                                <th>Item Name</th>
+                                                <th>Category</th>
+                                                <th>Location</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="adminItemsTable">
+                                            <tr>
+                                                <td colspan="7" class="text-center text-muted">Loading...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.35.0/+esm"></script>
+    <!-- App Scripts -->
+    <script type="module">
+        // Verify admin access before anything loads
+        import { supabase } from './js/supabase.js';
+        import { getUserRole, signOut } from './js/auth.js';
+
+        (async () => {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const role = await getUserRole();
+            if (role !== 'admin') {
+                alert('❌ Access Denied! Only admins can access this panel.');
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            // Load the admin module only if admin is verified
+            const adminModule = await import('./js/admin.js');
+            const authModule = await import('./js/auth.js');
+            const notifModule = await import('./js/notifications.js');
+
+            // Setup logout button
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', signOut);
+            }
+
+            // Setup user email display
+            const userEmail = document.getElementById('userEmail');
+            if (userEmail && session.user) {
+                userEmail.textContent = session.user.email;
+            }
+        })();
+    </script>
+</body>
+</html>
