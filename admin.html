@@ -235,7 +235,8 @@
     <script type="module">
         // Verify admin access before anything loads
         import { supabase } from './js/supabase.js';
-        import { getUserRole, signOut } from './js/auth.js';
+        import { getUserRole } from './js/role.js';
+        import { signOut } from './js/auth.js';
 
         (async () => {
             const { data: { session } } = await supabase.auth.getSession();
